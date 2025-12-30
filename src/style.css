@@ -52,6 +52,7 @@ body {
 .content-box {
   grid-column: 2 / -1;
   line-height: 1.6;
+  font-size: 1.6rem;
 }
 
 /* .content-box ul {
