@@ -34,7 +34,6 @@ body {
   display: grid;
   grid-template-columns: auto 1fr auto;
   column-gap: 2.4rem;
-  row-gap: 3.2rem;
   align-items: center;
 }
 
@@ -52,7 +51,6 @@ body {
 
 .content-box {
   grid-column: 2 / -1;
-  padding-bottom: 1.6rem;
   line-height: 1.6;
 }
 
@@ -68,6 +66,10 @@ body {
 
 .open {
   border-top: 4px solid #087f5b;
+}
+
+.open.item {
+  row-gap: 3.2rem;
 }
 
 .open .number,
