@@ -25,28 +25,41 @@ function App() {
 }
 
 function Accordion({ data }) {
+  const [currentOpen, setCurrentOpen] = useState(null);
+
   return (
     <div className='accordion'>
       {data.map((el, i) => (
-        <div key={i}>
-          <AccordionItem num={i} title={el.title} text={el.text} />
-        </div>
+        <AccordionItem
+          num={i}
+          title={el.title}
+          text={el.text}
+          currentOpen={currentOpen}
+          setCurrentOpen={setCurrentOpen}
+          key={el.title}
+        >
+          {/* Not necessary to make it children here, just example */}
+          {el.text}
+        </AccordionItem>
       ))}
     </div>
   );
 }
 
-function AccordionItem({ num, title, text }) {
-  const [isOpen, setIsOpen] = useState(false);
+function AccordionItem({ num, title, currentOpen, setCurrentOpen, children }) {
+  const isOpen = num === currentOpen;
+
+  function handleToggle() {
+    // if it is already open --> it closes the accordion
+    setCurrentOpen(isOpen ? null : num);
+  }
+
   return (
-    <div
-      className={isOpen ? 'item open' : 'item'}
-      onClick={() => setIsOpen((isOpen) => !isOpen)}
-    >
+    <div className={isOpen ? 'item open' : 'item'} onClick={handleToggle}>
       <p className='number'>{num < 10 ? `0${num + 1}` : num + 1}</p>
       <p className='title'>{title}</p>
       <p className='icon'>{isOpen ? '-' : '+'}</p>
-      <div className='content-box'>{isOpen ? text : ''}</div>
+      {isOpen && <div className='content-box'>{children}</div>}
     </div>
   );
 }
